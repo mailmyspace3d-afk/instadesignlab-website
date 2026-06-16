@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Instadesignlab — Luxury Interior Design in Delhi NCR. Transforming spaces with bespoke craftsmanship, timeless aesthetics, and visionary design."/>
+  <title>Instadesignlab | Luxury Interior Design in Delhi NCR</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Home-specific extras */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--cream);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu__close {
+      position: absolute;
+      top: 2rem; right: 2rem;
+      font-size: 1.5rem;
+      color: var(--cream);
+      cursor: pointer;
+    }
+    .awards-strip {
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .awards-strip p {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+    .awards-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .award-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .award-badge__icon {
+      width: 60px;
+      height: 60px;
+      border: 1px solid rgba(201,169,110,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+    .award-badge__text {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cream-dk);
+      text-align: center;
+      max-width: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Mobile Menu ── -->
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="mobile-menu__close" id="menuClose">✕</span>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="logo.png" alt="Insta Design Lab" style="height:96px;width:auto;"/>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html" class="nav__link active">Home</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn nav__cta">Get a Consultation</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__content container">
+      <div class="hero__overline">
+        <span class="overline">Where Artistry Meets Architecture</span>
+      </div>
+      <h1 class="hero__title">
+        Crafting Spaces<br/>That <em>Inspire</em> &amp;<br/>Endure
+      </h1>
+      <p class="hero__subtitle">
+        Instadesignlab curates luxury interiors for discerning clients across Delhi NCR —
+        where every detail is a deliberate act of beauty.
+      </p>
+      <div class="hero__actions">
+        <a href="portfolio.html" class="btn btn-gold btn-arrow">Explore Our Work</a>
+        <a href="contact.html" class="btn btn-outline">Book a Consultation</a>
+      </div>
+    </div>
+    <div class="hero__scroll">Scroll</div>
+  </section>
+
+  <!-- ── Marquee ── -->
+  <div class="marquee-bar">
+    <div class="marquee-bar__track">
+      <span class="marquee-bar__item">Luxury Residential</span>
+      <span class="marquee-bar__item">Commercial Spaces</span>
+      <span class="marquee-bar__item">Bespoke Furniture</span>
+      <span class="marquee-bar__item">Turnkey Execution</span>
+      <span class="marquee-bar__item">Custom Fitouts</span>
+      <span class="marquee-bar__item">Space Planning</span>
+      <span class="marquee-bar__item">Architectural Design</span>
+      <span class="marquee-bar__item">Global Procurement</span>
+      <!-- duplicate for loop -->
+      <span class="marquee-bar__item">Luxury Residential</span>
+      <span class="marquee-bar__item">Commercial Spaces</span>
+      <span class="marquee-bar__item">Bespoke Furniture</span>
+      <span class="marquee-bar__item">Turnkey Execution</span>
+      <span class="marquee-bar__item">Custom Fitouts</span>
+      <span class="marquee-bar__item">Space Planning</span>
+      <span class="marquee-bar__item">Architectural Design</span>
+      <span class="marquee-bar__item">Global Procurement</span>
+    </div>
+  </div>
+
+  <!-- ── Signature Section ── -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline">The Instadesignlab Signature</p>
+        <h2>Excellence in Every Detail</h2>
+        <div class="divider"></div>
+        <p>Our interiors capture a rare blend of artistry, craftsmanship, and contemporary vision — spaces that hold meaning, inspire awe, and stand the test of time.</p>
+      </div>
+      <div class="signature__grid">
+        <div class="signature__card reveal">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Tailored Luxury" loading="lazy"/>
+          <div class="signature__card-overlay">
+            <h3>Tailored Luxury</h3>
+            <p>Every interior is custom-designed to embody the identity and aspirations of its owner.</p>
+          </div>
+        </div>
+        <div class="signature__card reveal">
+          <img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=800&q=80" alt="Timeless & Contemporary" loading="lazy"/>
+          <div class="signature__card-overlay">
+            <h3>Timeless &amp; Contemporary</h3>
+            <p>A seamless fusion of classic grandeur and modern sensibility in every project.</p>
+          </div>
+        </div>
+        <div class="signature__card reveal">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80" alt="Sustainable Luxury" loading="lazy"/>
+          <div class="signature__card-overlay">
+            <h3>Sustainable Luxury</h3>
+            <p>Opulence balanced with conscious design choices and ethical craftsmanship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Philosophy ── -->
+  <section class="section section--dark2">
+    <div class="container">
+      <div class="philosophy">
+        <div class="philosophy__images reveal">
+          <img class="philosophy__img-main"
+               src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80"
+               alt="Luxury interior space" loading="lazy"/>
+          <img class="philosophy__img-accent"
+               src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80"
+               alt="Interior details" loading="lazy"/>
+          <div class="philosophy__badge">
+            <span class="philosophy__badge-num">8+</span>
+            <span class="philosophy__badge-text">Years of<br/>Excellence</span>
+          </div>
+        </div>
+        <div class="philosophy__text reveal">
+          <p class="overline">Our Philosophy</p>
+          <h2>A Philosophy Rooted in Excellence</h2>
+          <div class="divider"></div>
+          <p>Our approach is built on the foundation of artistry, craftsmanship, and innovation. Luxury is an experience that must be felt in every texture, every material, and every detail.</p>
+          <p>The vision is to design spaces that hold meaning — spaces that inspire, and spaces that exude grandeur with an effortless charm. Every project is a journey of transformation.</p>
+          <p>The process begins with understanding the personality, lifestyle, and aspirations of our clientele. We craft interiors that are a seamless blend of modern sophistication and timeless elegance.</p>
+          <a href="about.html" class="btn btn-outline btn-arrow">Our Story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ── -->
+  <section class="stats section--dark">
+    <div class="container">
+      <div class="stats__grid">
+        <div class="stat reveal">
+          <span class="stat__number" data-target="120">0</span>
+          <span class="stat__label">Design Projects</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number" data-target="8">0</span>
+          <span class="stat__label">Years in Business</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number" data-target="15">0</span>
+          <span class="stat__label">Awards &amp; Recognition</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__number">2L+</span>
+          <span class="stat__label">Sq. Ft. Designed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ── -->
+  <section class="section section--dark2">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline">What We Do</p>
+        <h2>Our Services</h2>
+        <div class="divider"></div>
+        <p>From concept to completion, we offer an end-to-end design experience that transforms your vision into breathtaking reality.</p>
+      </div>
+      <div class="services__grid">
+        <div class="service-card reveal">
+          <div class="service-card__num">01</div>
+          <div class="service-card__icon"></div>
+          <h3>Interior Design</h3>
+          <p>Curating luxurious interiors with a personal touch — every space meticulously crafted to be a reflection of your lifestyle and aspirations.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__num">02</div>
+          <div class="service-card__icon"></div>
+          <h3>Space Planning</h3>
+          <p>Mastering harmony between elegance and comfort — creating layouts that are functional yet visually compelling for any scale of space.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__num">03</div>
+          <div class="service-card__icon"></div>
+          <h3>Bespoke Furniture</h3>
+          <p>Handcrafted furniture designed exclusively for you — every piece a statement of refined taste and uncompromising quality.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__num">04</div>
+          <div class="service-card__icon"></div>
+          <h3>Turnkey Execution</h3>
+          <p>A complete design solution managing every aspect from concept to installation, ensuring seamless delivery with precision and quality.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__num">05</div>
+          <div class="service-card__icon"></div>
+          <h3>Custom Fitouts</h3>
+          <p>Meticulously tailored commercial and residential fitouts that reflect individual style while meeting every functional requirement.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__num">06</div>
+          <div class="service-card__icon"></div>
+          <h3>Global Procurement</h3>
+          <p>Sourcing the finest materials, furniture, and finishes from across the world to elevate every aspect of your interior.</p>
+          <a href="contact.html" class="service-card__link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Portfolio Preview ── -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline">Our Work</p>
+        <h2>Selected Projects</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="portfolio-preview__grid">
+        <div class="portfolio-preview__item reveal">
+          <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=1200&q=80" alt="The Arora Residence" loading="lazy"/>
+          <div class="portfolio-preview__overlay">
+            <div class="portfolio-preview__caption">
+              <h4>The Arora Residence</h4>
+              <span>Luxury Residential · South Delhi</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-preview__item reveal">
+          <img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=800&q=80" alt="Skyline Penthouse" loading="lazy"/>
+          <div class="portfolio-preview__overlay">
+            <div class="portfolio-preview__caption">
+              <h4>Skyline Penthouse</h4>
+              <span>Residential · Gurgaon</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-preview__item reveal">
+          <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80" alt="The Gupta Bungalow" loading="lazy"/>
+          <div class="portfolio-preview__overlay">
+            <div class="portfolio-preview__caption">
+              <h4>The Gupta Bungalow</h4>
+              <span>Residential · Noida</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-preview__item reveal">
+          <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80" alt="Serene Study" loading="lazy"/>
+          <div class="portfolio-preview__overlay">
+            <div class="portfolio-preview__caption">
+              <h4>Luxe Corporate Suite</h4>
+              <span>Commercial · Cyber City</span>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-preview__item reveal">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Villa Kapoor" loading="lazy"/>
+          <div class="portfolio-preview__overlay">
+            <div class="portfolio-preview__caption">
+              <h4>Villa Kapoor</h4>
+              <span>Residential · Dwarka</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-preview__cta reveal">
+        <a href="portfolio.html" class="btn btn-outline btn-arrow">View All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Design Process ── -->
+  <section class="section section--dark2">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="overline">How We Work</p>
+        <h2>A Distinctive Design Process</h2>
+        <div class="divider center"></div>
+        <p>The journey of design begins with an idea — a concept that takes form through meticulous planning, curation, and precision execution.</p>
+      </div>
+      <div class="process__steps">
+        <div class="process-step reveal">
+          <div class="process-step__num">01</div>
+          <h3>Concept &amp; Vision</h3>
+          <p>An in-depth exploration of your style, function, and atmosphere. Every project is shaped by inspiration and individuality.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step__num">02</div>
+          <h3>Design Development</h3>
+          <p>Translating vision into detailed drawings, 3D renders, and material selections that bring your space to life on paper.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step__num">03</div>
+          <h3>Bespoke Craftsmanship</h3>
+          <p>Sourcing and crafting the finest materials, furniture, and finishes from across India and the world.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="process-step__num">04</div>
+          <h3>Precision Execution</h3>
+          <p>Expert project management from start to finish, ensuring every detail meets the highest standards of luxury.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonials ── -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header centered reveal">
+        <p class="overline">Client Voices</p>
+        <h2>From Vision to Reality</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="testimonials__slider">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__quote">"</div>
+          <p>Working with Instadesignlab was an absolute pleasure. They understood our vision perfectly and delivered a home that exceeded every expectation — on time and within budget.</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__author-img"
+                 src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                 alt="Rajesh Mehta" loading="lazy"/>
+            <div>
+              <div class="testimonial-card__author-name">Rajesh Mehta</div>
+              <div class="testimonial-card__author-role">CEO, TechVenture India</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__quote">"</div>
+          <p>Being an NRI, I was worried about trusting someone with my home from afar. The team at Instadesignlab felt like family. The results are breathtaking — a true masterpiece.</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__author-img"
+                 src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+                 alt="Priya Sharma" loading="lazy"/>
+            <div>
+              <div class="testimonial-card__author-name">Priya Sharma</div>
+              <div class="testimonial-card__author-role">Business Owner, Dubai</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__quote">"</div>
+          <p>As they say, a house is built with hands but a home is built with heart. Instadesignlab truly put their heart into designing our residence. The results speak for themselves.</p>
+          <div class="testimonial-card__author">
+            <img class="testimonial-card__author-img"
+                 src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80"
+                 alt="Arun Kapoor" loading="lazy"/>
+            <div>
+              <div class="testimonial-card__author-name">Arun Kapoor</div>
+              <div class="testimonial-card__author-role">Director, DLF Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Awards ── -->
+  <section class="awards-strip section--dark2">
+    <div class="container">
+      <p class="overline">Recognition &amp; Awards</p>
+      <div class="awards-logos">
+        <div class="award-badge">
+          <div class="award-badge__icon">🏆</div>
+          <div class="award-badge__text">Best Interior Design Studio 2023</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge__icon">⭐</div>
+          <div class="award-badge__text">Times Luxury Design Award</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge__icon">🎖️</div>
+          <div class="award-badge__text">India Design Excellence 2022</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge__icon">✦</div>
+          <div class="award-badge__text">Visionary Leaders in Design</div>
+        </div>
+        <div class="award-badge">
+          <div class="award-badge__icon">🌟</div>
+          <div class="award-badge__text">Top Interior Firm, Delhi NCR</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ── -->
+  <section class="cta-banner">
+    <div class="cta-banner__bg"></div>
+    <div class="cta-banner__content container">
+      <p class="overline">Begin Your Journey</p>
+      <h2>Let the Creative Journey Begin</h2>
+      <p>Share your vision with us. Whether it's a sprawling villa or a boutique corporate space, we bring your dream to life with unmatched precision and artistry.</p>
+      <div class="cta-banner__actions">
+        <a href="contact.html" class="btn btn-gold btn-arrow">Start a Conversation</a>
+        <a href="portfolio.html" class="btn btn-outline">View Our Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="logo.png" alt="Insta Design Lab" style="height:44px;width:auto;margin-bottom:0.5rem;"/>
+          <p>Crafting extraordinary spaces for discerning clients across Delhi NCR. Where artistry meets architecture.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">In</a>
+            <a href="#" aria-label="Facebook">Fb</a>
+            <a href="#" aria-label="Pinterest">Pi</a>
+            <a href="#" aria-label="LinkedIn">Li</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="contact.html">Interior Design</a></li>
+            <li><a href="contact.html">Space Planning</a></li>
+            <li><a href="contact.html">Bespoke Furniture</a></li>
+            <li><a href="contact.html">Turnkey Execution</a></li>
+            <li><a href="contact.html">Custom Fitouts</a></li>
+            <li><a href="contact.html">Global Procurement</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📍</span>
+            <span>Design Studio, Sector 18,<br/>Noida, Delhi NCR – 201301</span>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">✉</span>
+            <span>hello@instadesignlab.com</span>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">☎</span>
+            <span>+91 98XXX XXXXX</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Instadesignlab. All rights reserved.</span>
+        <span>Luxury Interior Design · Delhi NCR</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hero zoom
+    window.addEventListener('load', () => {
+      document.getElementById('hero').classList.add('loaded');
+    });
+
+    // Mobile menu
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('open');
+    });
+    document.getElementById('menuClose').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('.stat__number[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          const suffix = el.dataset.suffix || '+';
+          let current = 0;
+          const step = Math.ceil(target / 60);
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = current + suffix;
+            if (current >= target) clearInterval(timer);
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfolio — Instadesignlab's luxury interior design projects across Delhi NCR. Residential, commercial, and hospitality spaces."/>
+  <title>Portfolio | Instadesignlab</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .portfolio-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    .p-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--dark-3);
+    }
+    .p-item.tall { grid-row: span 2; }
+    .p-item.wide { grid-column: span 2; }
+    .p-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.7s ease;
+    }
+    .p-item.tall img { min-height: 580px; }
+    .p-item.wide img { min-height: 350px; }
+    .p-item:hover img { transform: scale(1.07); }
+    .p-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12,10,8,0.85) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.8rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .p-item:hover .p-overlay { opacity: 1; }
+    .p-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .p-overlay h3 { font-size: 1.1rem; color: var(--cream); }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201,169,110,0.25);
+      color: var(--text);
+      transition: all 0.3s;
+      background: transparent;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+
+    .p-item { transition: opacity 0.4s; }
+    .p-item.hidden { opacity: 0; pointer-events: none; height: 0; overflow: hidden; min-height: 0 !important; }
+
+    @media (max-width: 768px) {
+      .portfolio-page-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .p-item.wide { grid-column: span 2; }
+      .p-item.tall { grid-row: span 1; }
+      .p-item img { min-height: 220px !important; }
+    }
+    @media (max-width: 480px) {
+      .portfolio-page-grid { grid-template-columns: 1fr; }
+      .p-item.wide { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="navbar">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <img src="logo.png" alt="Insta Design Lab" style="height:96px;width:auto;"/>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="about.html" class="nav__link">About</a></li>
+        <li><a href="portfolio.html" class="nav__link active">Portfolio</a></li>
+        <li><a href="contact.html" class="nav__link">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn nav__cta">Get a Consultation</a>
+      <button class="nav__hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1615529328331-f8917597711f?w=1920&q=80');"></div>
+    <div class="page-hero__content container">
+      <div class="page-hero__breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Portfolio</span>
+      </div>
+      <h1>Our Projects</h1>
+    </div>
+  </section>
+
+  <!-- Portfolio Grid -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline">Selected Work</p>
+        <h2>Discover All Collections</h2>
+        <div class="divider"></div>
+        <p>A curated selection of residential, commercial, and hospitality interiors — each one a story of transformation and refined luxury.</p>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="hospitality">Hospitality</button>
+      </div>
+
+      <div class="portfolio-page-grid">
+
+        <!-- Row 1 -->
+        <div class="p-item tall reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=900&q=80" alt="The Arora Residence" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · South Delhi</span>
+            <h3>The Arora Residence</h3>
+          </div>
+        </div>
+        <div class="p-item reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=800&q=80" alt="Skyline Penthouse" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Gurgaon</span>
+            <h3>Skyline Penthouse</h3>
+          </div>
+        </div>
+        <div class="p-item reveal" data-cat="commercial">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Luxe Corporate Suite" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Commercial · Cyber City</span>
+            <h3>Luxe Corporate Suite</h3>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="p-item reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Villa Kapoor" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Dwarka</span>
+            <h3>Villa Kapoor</h3>
+          </div>
+        </div>
+        <div class="p-item wide reveal" data-cat="hospitality">
+          <img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=1200&q=80" alt="The Heritage Boutique Hotel" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Hospitality · Lutyens Delhi</span>
+            <h3>The Heritage Boutique Hotel</h3>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="p-item wide reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80" alt="The Gupta Bungalow" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Noida</span>
+            <h3>The Gupta Bungalow</h3>
+          </div>
+        </div>
+        <div class="p-item tall reveal" data-cat="commercial">
+          <img src="https://images.unsplash.com/photo-1497366412874-3415097a27e7?w=800&q=80" alt="Executive Boardroom" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Commercial · Aerocity</span>
+            <h3>Executive Boardroom</h3>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="p-item reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="Modern Master Suite" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Greater Noida</span>
+            <h3>Modern Master Suite</h3>
+          </div>
+        </div>
+        <div class="p-item reveal" data-cat="hospitality">
+          <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800&q=80" alt="Spa &amp; Wellness Centre" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Hospitality · South Delhi</span>
+            <h3>Spa &amp; Wellness Centre</h3>
+          </div>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="p-item reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80" alt="Riverside Apartment" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Gurugram</span>
+            <h3>Riverside Apartment</h3>
+          </div>
+        </div>
+        <div class="p-item reveal" data-cat="commercial">
+          <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=80" alt="Creative Agency Office" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Commercial · Connaught Place</span>
+            <h3>Creative Agency Office</h3>
+          </div>
+        </div>
+        <div class="p-item reveal" data-cat="residential">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Minimalist Family Home" loading="lazy"/>
+          <div class="p-overlay">
+            <span class="p-label">Residential · Faridabad</span>
+            <h3>Minimalist Family Home</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="cta-banner__bg" style="background-image: url('https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=1920&q=80'); background-attachment: fixed;"></div>
+    <div class="cta-banner__content container">
+      <p class="overline">Start Your Project</p>
+      <h2>Ready to Transform Your Space?</h2>
+      <p>Let's discuss how we can create something extraordinary for you.</p>
+      <div class="cta-banner__actions">
+        <a href="contact.html" class="btn btn-gold btn-arrow">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="logo.png" alt="Insta Design Lab" style="height:44px;width:auto;margin-bottom:0.5rem;"/>
+          <p>Crafting extraordinary spaces for discerning clients across Delhi NCR. Where artistry meets architecture.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Instagram">In</a>
+            <a href="#" aria-label="Facebook">Fb</a>
+            <a href="#" aria-label="Pinterest">Pi</a>
+            <a href="#" aria-label="LinkedIn">Li</a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="contact.html">Interior Design</a></li>
+            <li><a href="contact.html">Space Planning</a></li>
+            <li><a href="contact.html">Bespoke Furniture</a></li>
+            <li><a href="contact.html">Turnkey Execution</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">📍</span>
+            <span>Design Studio, Sector 18,<br/>Noida, Delhi NCR – 201301</span>
+          </div>
+          <div class="footer__contact-item">
+            <span class="footer__contact-icon">✉</span>
+            <span>hello@instadesignlab.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 Instadesignlab. All rights reserved.</span>
+        <span>Luxury Interior Design · Delhi NCR</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.p-item');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          if (filter === 'all' || item.dataset.cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
